@@ -25,7 +25,7 @@ export default function DrinkCard({ drink }: DrinkCardProps) {
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-indigo-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute inset-0 bg-linear-to-t from-indigo-950/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
           aria-hidden="true"
         />
         {isFavorite && (
@@ -48,7 +48,7 @@ export default function DrinkCard({ drink }: DrinkCardProps) {
         </h2>
         <button
           type="button"
-          className="bg-gradient-to-r from-indigo-900 via-purple-800 to-pink-600 hover:from-indigo-950 hover:via-purple-900 hover:to-pink-700 active:scale-[0.98] transition-all w-full py-3 px-4 font-bold text-white text-base rounded-xl cursor-pointer shadow-sm"
+          className="bg-linear-to-r from-indigo-900 via-purple-800 to-pink-600 hover:from-indigo-950 hover:via-purple-900 hover:to-pink-700 active:scale-[0.98] transition-all w-full py-3 px-4 font-bold text-white text-base rounded-xl cursor-pointer shadow-sm"
           onClick={() => selectRecipe(drink.idDrink)}
         >
           View Recipe
