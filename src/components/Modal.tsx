@@ -60,39 +60,39 @@ export default function Modal() {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <DialogPanel className="relative transform overflow-hidden rounded-lg bg-white px-4 pt-5 pb-4 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-6">
+                <DialogPanel className="relative transform overflow-hidden rounded-xl bg-white px-5 pt-5 pb-6 text-left shadow-xl transition-all sm:my-8 sm:w-full sm:max-w-2xl sm:p-8">
                   <DialogTitle
                     as="h3"
-                    className="text-gray-900 text-4xl font-extrabold my-5 text-center"
+                    className="text-slate-900 text-2xl sm:text-4xl font-extrabold mb-4 text-center"
                   >
                     {selectedRecipe.strDrink}
-
-                    <img
-                      src={selectedRecipe.strDrinkThumb}
-                      alt={`Image of ${selectedRecipe.strDrink}`}
-                      className="mx-auto w-96"
-                    />
                   </DialogTitle>
-                  <DialogTitle
-                    as="h3"
-                    className="text-gray-900 text-2xl font-extrabold my-5"
-                  >
+
+                  <img
+                    src={selectedRecipe.strDrinkThumb}
+                    alt={`Image of ${selectedRecipe.strDrink}`}
+                    className="mx-auto w-full max-w-sm rounded-lg object-cover shadow-sm"
+                  />
+
+                  <h4 className="text-slate-900 text-xl sm:text-2xl font-extrabold mt-6 mb-3">
                     Ingredients and Quantities
-                  </DialogTitle>
+                  </h4>
 
-                  {renderIngredients()}
-                  <DialogTitle
-                    as="h3"
-                    className="text-gray-900 text-2xl font-extrabold my-5"
-                  >
+                  <ul className="list-disc list-inside space-y-1 text-slate-700">
+                    {renderIngredients()}
+                  </ul>
+
+                  <h4 className="text-slate-900 text-xl sm:text-2xl font-extrabold mt-6 mb-3">
                     Instructions
-                  </DialogTitle>
-                  <p className="text-lg">{selectedRecipe.strInstructions}</p>
+                  </h4>
+                  <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+                    {selectedRecipe.strInstructions}
+                  </p>
 
-                  <div className="mt-5 flex justify-between gap-4">
+                  <div className="mt-6 flex flex-col sm:flex-row justify-between gap-3 sm:gap-4">
                     <button
                       type="button"
-                      className="w-full rounded bg-purple-600 p-3 font-bold uppercase text-white shadow hover:bg-purple-500 cursor-pointer"
+                      className="w-full rounded-lg bg-pink-600 hover:bg-pink-700 transition-colors p-3 font-bold uppercase text-white shadow cursor-pointer"
                       onClick={() => handleClickFavorite(selectedRecipe)}
                     >
                       {favoriteExists(selectedRecipe.idDrink)
@@ -101,7 +101,7 @@ export default function Modal() {
                     </button>
                     <button
                       type="button"
-                      className="w-full rounded bg-gray-600 p-3 font-bold uppercase text-white shadow hover:bg-gray-500 cursor-pointer"
+                      className="w-full rounded-lg bg-slate-600 hover:bg-slate-700 transition-colors p-3 font-bold uppercase text-white shadow cursor-pointer"
                       onClick={closeModal}
                     >
                       Close

@@ -4,7 +4,7 @@ import { openrouter } from "../lib/ai";
 export default {
   async generateRecipe(prompt: string) {
     const result = streamText({
-      model: openrouter.chat("xingchen-agi/xing4.0-29b-a4b:free"),
+      model: openrouter.chat("meta/muse-ember-1.1:free"),
       //   model: openrouter.chat("google/gemma-4-26b-a4b-it:free"),
       //   model: openrouter.chat("liquid/lfm-3-1.7b:free"),
       prompt,

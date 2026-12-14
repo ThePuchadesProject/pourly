@@ -36,7 +36,7 @@ This project was built to test and consolidate key frontend libraries and archit
 - **Zustand (Slices Pattern):** Modular global state divided into separate slices (`recipes`, `favorites`, `notifications`, `ai`) with DevTools integration.
 - **Zod:** Runtime schema validation for external API responses.
 - **Headless UI & Heroicons:** Accessible modal dialogs and notification toasts.
-- **AI SDK & OpenRouter:** Streaming assistant responses with `streamText`.
+- **AI SDK, OpenRouter & React Markdown:** Streaming assistant responses with `streamText` and formatted Markdown rendering.
 
 ### Note on API Keys & Security
 Frontend applications should avoid exposing secret API keys in the client bundle.
@@ -95,7 +95,7 @@ El objetivo principal de esta app ha sido poner a prueba e integrar varias libre
 - **Zustand (Patrón Slices):** Estado global dividido en stores modulares (`recipes`, `favorites`, `notifications`, `ai`) con soporte para DevTools.
 - **Zod:** Validación de esquemas en tiempo de ejecución para asegurar las respuestas de la API.
 - **Headless UI y Heroicons:** Modales accesibles y sistema de notificaciones visuales.
-- **AI SDK y OpenRouter:** Conexión y streaming en tiempo real con modelos de IA usando `streamText`.
+- **AI SDK, OpenRouter y React Markdown:** Conexión y streaming en tiempo real con modelos de IA usando `streamText` y renderizado en Markdown.
 
 ### Nota sobre la API Key y seguridad
 En proyectos cliente de frontend no es buena práctica exponer claves privadas en el código público.

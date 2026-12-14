@@ -8,17 +8,17 @@ export default function Layout() {
   const loadFromStorage = useAppStore((state) => state.loadFromStorage);
   useEffect(() => {
     loadFromStorage();
-  });
+  }, []);
   return (
-    <>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <Header />
 
-      <main className="container mx-auto py-16">
+      <main className="container mx-auto px-5 py-10 md:py-16">
         <Outlet />
       </main>
 
       <Modal />
       <Notification />
-    </>
+    </div>
   );
 }

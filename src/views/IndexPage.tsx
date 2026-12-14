@@ -7,21 +7,21 @@ export default function IndexPage() {
   const hasDrinks = useMemo(() => drinks.drinks.length, [drinks]);
 
   return (
-    <>
-      <div className="container mx-auto max-w-5xl">
-        <h1 className="text-6xl font-extrabold">Recipes</h1>
-        {hasDrinks ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 my-10 gap-10">
-            {drinks.drinks.map((drink) => (
-              <DrinkCard key={drink.idDrink} drink={drink} />
-            ))}
-          </div>
-        ) : (
-          <p className="my-10 text-center text-2xl">
-            No results yet; use the form to search for recipes.
-          </p>
-        )}
-      </div>
-    </>
+    <div className="max-w-6xl mx-auto">
+      <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900">
+        Recipes
+      </h1>
+      {hasDrinks ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 my-10 gap-8">
+          {drinks.drinks.map((drink) => (
+            <DrinkCard key={drink.idDrink} drink={drink} />
+          ))}
+        </div>
+      ) : (
+        <p className="my-10 text-center text-xl sm:text-2xl text-slate-600">
+          No results yet; use the form to search for recipes.
+        </p>
+      )}
+    </div>
   );
 }
