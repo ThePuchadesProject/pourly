@@ -1,139 +1,145 @@
-# Pourly
+<div align="center">
+  <img src="./public/favicon.ico" alt="Pourly Logo" width="80" />
+  <h1>Pourly</h1>
+  <p><a href="#english">English</a> | <a href="#español">Español</a></p>
+</div>
 
-> A learning project built with React 19 and TypeScript to search cocktail recipes and experiment with AI recommendations.
-
-**Live Demo:** [pourly.thepuchadesproject.com](https://pourly.thepuchadesproject.com)
-
----
-
-## Navigation / Navegación
-- [English](#english)
-  - [What the project does](#what-the-project-does)
-  - [Learning Goals & Main Tech](#learning-goals--main-tech)
-  - [Note on API Keys & Security](#note-on-api-keys--security)
-  - [Roadmap](#roadmap)
-  - [Local Installation](#local-installation)
-- [Español](#español)
-  - [Qué hace el proyecto](#qué-hace-el-proyecto)
-  - [Objetivos de aprendizaje y tecnologías](#objetivos-de-aprendizaje-y-tecnologías)
-  - [Nota sobre la API Key y seguridad](#nota-sobre-la-api-key-y-seguridad)
-  - [Hoja de Ruta](#hoja-de-ruta)
-  - [Instalación Local](#instalación-local)
+<p align="center">
+  <img src="./docs/screenshots/pourly_1.png" alt="Pourly - Home & Recipe Search" width="49%" />
+  <img src="./docs/screenshots/pourly_2.png" alt="Pourly - Favorites" width="49%" />
+</p>
+<p align="center">
+  <img src="./docs/screenshots/pourly_3.png" alt="Pourly - AI Bartender Assistant" width="49%" />
+</p>
 
 ---
 
 <a name="english"></a>
+
 ## English
 
+Cocktail and drink recipe finder with an interactive AI bartender assistant, built as a learning project with React 19, TypeScript, and Tailwind CSS.
+
+**Live Demo:** [pourly.thepuchadesproject.com](https://pourly.thepuchadesproject.com)
+
 ### What the project does
-Pourly is a pet learning project created to practice modern React patterns. It allows you to search cocktail recipes by name, ingredient, or category using an external public API, save your favorites to local storage, and ask a bartender AI assistant for custom drink ideas with real-time text streaming.
 
-### Learning Goals & Main Tech
-This project was built to test and consolidate key frontend libraries and architecture patterns:
-- **React 19 & TypeScript:** Strict typing, components, and hooks.
-- **Tailwind CSS v4:** Modern styling with responsive design.
-- **React Router DOM:** Layout routing, active navigation, and lazy loading with `Suspense`.
-- **Zustand (Slices Pattern):** Modular global state divided into separate slices (`recipes`, `favorites`, `notifications`, `ai`) with DevTools integration.
-- **Zod:** Runtime schema validation for external API responses.
-- **Headless UI & Heroicons:** Accessible modal dialogs and notification toasts.
-- **AI SDK, OpenRouter & React Markdown:** Streaming assistant responses with `streamText` and formatted Markdown rendering.
+Pourly lets you search and filter cocktail recipes by ingredient and category using TheCocktailDB API, view full ingredients and preparation steps inside an accessible modal, save your favorite drinks to `localStorage`, and ask an AI bartender assistant for custom drink ideas with real-time text streaming formatted in Markdown. To keep the OpenRouter API key out of the browser bundle, local development routes `/api/openrouter` through Vite's proxy using `.env.local`, and production expects a server-side proxy.
 
-### Note on API Keys & Security
-Frontend applications should avoid exposing secret API keys in the client bundle.
-- **In local development:** Vite's development server acts as a proxy for `/api/openrouter`, reading `OPENROUTER_API_KEY` from `.env.local` and attaching the authorization header without exposing the secret to the browser.
-- **In production:** The application is designed to sit behind a web server proxy that injects the secret API key into upstream AI calls, keeping the public build completely clean.
+### Tech Stack
+
+* **Framework & Language:** React 19, TypeScript
+* **Build Tool & Linter:** Vite 8, Oxlint
+* **Styling:** Tailwind CSS v4
+* **Routing:** React Router DOM 7 (lazy loading with `Suspense`)
+* **State Management:** Zustand 5 (Slices Pattern & Redux DevTools)
+* **HTTP & Validation:** Axios, Zod 4
+* **UI Components & Icons:** Headless UI, Heroicons
+* **AI & Markdown:** Vercel AI SDK (`ai`), `@openrouter/ai-sdk-provider`, `react-markdown`
 
 ### Roadmap
-- [x] Initial project setup with Vite, React 19, TypeScript, and Tailwind CSS
-- [x] Layout, navigation header, and page routing
-- [x] Drink categories and recipes consumption from external API
+
+- [x] Initial project setup with Vite, React 19, TypeScript, and Tailwind CSS v4
+- [x] Layout, responsive navigation header, and page routing with lazy loading
+- [x] Drink categories and recipes consumption from TheCocktailDB API with Axios and Zod
 - [x] Recipe search and filtering by category and ingredients
-- [x] Recipe details modal with ingredients and preparation steps
-- [x] Global state management with modular slices
-- [x] Favorites collection with local storage persistence
-- [x] User notifications system
-- [x] Dedicated AI assistant page for drink ideas and recommendations
-- [x] AI prompt form and async streaming response handling
+- [x] Accessible recipe details modal with Headless UI
+- [x] Modular global state management with Zustand slices (`recipes`, `favorites`, `notifications`, `ai`)
+- [x] Favorites collection with `localStorage` persistence and card badges
+- [x] Auto-closing user notifications system
+- [x] Dedicated AI assistant page with streaming responses and Markdown formatting
+- [x] Secure `/api/openrouter` proxy setup to keep the API key out of the client bundle
 
 ### Local Installation
-1. Clone the repository:
+
+1. Clone this repository:
    ```bash
    git clone https://github.com/Puchades/pourly.git
    cd pourly
    ```
+
 2. Install dependencies:
    ```bash
    npm install
    ```
-3. Set up your environment variables:
+
+3. Configure your environment variables using the template:
    ```bash
    cp .env.example .env.local
    ```
-   Edit `.env.local` and add your OpenRouter key:
-   ```env
-   OPENROUTER_API_KEY=your_openrouter_api_key_here
-   ```
-4. Start the dev server:
+   Open `.env.local` and fill in `OPENROUTER_API_KEY`.
+
+4. Start the development server:
    ```bash
    npm run dev
    ```
-5. Open `http://localhost:5173` in your browser.
+   The application will run locally at `http://localhost:5173`.
 
 ---
 
 <a name="español"></a>
+
 ## Español
 
+Buscador de recetas de cócteles y bebidas con un asistente interactivo de coctelería con IA, desarrollado como proyecto de aprendizaje con React 19, TypeScript y Tailwind CSS.
+
+**Demo en vivo:** [pourly.thepuchadesproject.com](https://pourly.thepuchadesproject.com)
+
 ### Qué hace el proyecto
-Pourly es un proyecto de práctica y aprendizaje enfocado en trabajar con React moderno. Permite buscar y filtrar recetas de cócteles por categoría o ingrediente consumiendo una API pública externa, guardar recetas favoritas en el almacenamiento local del navegador y pedir sugerencias personalizadas a un asistente de coctelería con Inteligencia Artificial que responde con streaming de texto.
 
-### Objetivos de aprendizaje y tecnologías
-El objetivo principal de esta app ha sido poner a prueba e integrar varias librerías y patrones clave:
-- **React 19 y TypeScript:** Tipado estricto, componentes funcionales y custom hooks.
-- **Tailwind CSS v4:** Maquetación moderna y responsive.
-- **React Router DOM:** Enrutamiento modular con layouts, enlaces activos y carga perezosa con `Suspense`.
-- **Zustand (Patrón Slices):** Estado global dividido en stores modulares (`recipes`, `favorites`, `notifications`, `ai`) con soporte para DevTools.
-- **Zod:** Validación de esquemas en tiempo de ejecución para asegurar las respuestas de la API.
-- **Headless UI y Heroicons:** Modales accesibles y sistema de notificaciones visuales.
-- **AI SDK, OpenRouter y React Markdown:** Conexión y streaming en tiempo real con modelos de IA usando `streamText` y renderizado en Markdown.
+Pourly permite buscar y filtrar recetas de cócteles por ingrediente y categoría consumiendo la API de TheCocktailDB, consultar los ingredientes y pasos de preparación en un modal accesible, guardar tus bebidas favoritas en `localStorage` y pedir recomendaciones personalizadas a un asistente de coctelería con IA que responde en streaming formateado en Markdown. Para no exponer la clave de OpenRouter en el navegador, en desarrollo local Vite redirige `/api/openrouter` mediante su proxy leyendo `.env.local`, y en producción está pensado para usar un proxy en el servidor.
 
-### Nota sobre la API Key y seguridad
-En proyectos cliente de frontend no es buena práctica exponer claves privadas en el código público.
-- **En desarrollo local:** El servidor de Vite incluye un proxy configurado para `/api/openrouter` que lee `OPENROUTER_API_KEY` desde `.env.local` e inyecta la cabecera necesaria, de modo que la clave nunca se envía desde el navegador.
-- **En producción:** La aplicación está pensada para desplegarse detrás de un proxy en el servidor web que inyecta la clave de forma segura antes de enviar la petición a la IA, manteniendo el build compilado 100% libre de credenciales.
+### Tech Stack
 
-### Hoja de Ruta
-- [x] Configuración inicial del proyecto con Vite, React 19, TypeScript y Tailwind CSS
-- [x] Estructura general, cabecera de navegación y rutas
-- [x] Consumo de API externa para categorías y recetas de bebidas
+* **Framework y Lenguaje:** React 19, TypeScript
+* **Build y Linter:** Vite 8, Oxlint
+* **Estilos:** Tailwind CSS v4
+* **Enrutamiento:** React Router DOM 7 (carga perezosa con `Suspense`)
+* **Gestión de estado:** Zustand 5 (Slices Pattern y Redux DevTools)
+* **HTTP y Validación:** Axios, Zod 4
+* **Componentes UI e Iconos:** Headless UI, Heroicons
+* **IA y Markdown:** Vercel AI SDK (`ai`), `@openrouter/ai-sdk-provider`, `react-markdown`
+
+### Roadmap
+
+- [x] Configuración inicial del proyecto con Vite, React 19, TypeScript y Tailwind CSS v4
+- [x] Layout general, cabecera responsive y rutas con carga perezosa
+- [x] Consumo de categorías y recetas desde TheCocktailDB API con Axios y Zod
 - [x] Búsqueda y filtrado de recetas por categoría e ingredientes
-- [x] Modal con detalle de la receta, ingredientes e instrucciones
-- [x] Gestión de estado global con arquitectura modular de slices
-- [x] Colección de favoritos con persistencia en almacenamiento local
-- [x] Sistema de avisos y notificaciones en la interfaz
-- [x] Vista dedicada de asistente con IA para ideas y recomendaciones
-- [x] Formulario de consultas a la IA y renderizado de respuestas asíncronas
+- [x] Modal accesible con detalles de receta e ingredientes usando Headless UI
+- [x] Gestión de estado global modular con slices de Zustand (`recipes`, `favorites`, `notifications`, `ai`)
+- [x] Colección de favoritos con persistencia en `localStorage` e indicador en tarjetas
+- [x] Sistema de notificaciones con auto-cierre
+- [x] Vista dedicada para el asistente de IA con streaming y formato Markdown
+- [x] Proxy `/api/openrouter` para proteger la API key y no incluirla en el bundle cliente
 
-### Instalación Local
-1. Clonar el repositorio:
+### Instalación local
+
+1. Clona este repositorio:
    ```bash
    git clone https://github.com/Puchades/pourly.git
    cd pourly
    ```
-2. Instalar dependencias:
+
+2. Instala las dependencias:
    ```bash
    npm install
    ```
-3. Configurar variables de entorno:
+
+3. Configura tus variables de entorno a partir de la plantilla:
    ```bash
    cp .env.example .env.local
    ```
-   Editar `.env.local` y colocar tu clave de OpenRouter:
-   ```env
-   OPENROUTER_API_KEY=your_openrouter_api_key_here
-   ```
-4. Iniciar el servidor de desarrollo:
+   Abre el archivo `.env.local` y completa `OPENROUTER_API_KEY`.
+
+4. Inicia el servidor de desarrollo:
    ```bash
    npm run dev
    ```
-5. Abrir en el navegador en `http://localhost:5173`.
+   La aplicación estará disponible localmente en `http://localhost:5173`.
+
+---
+
+## Author / Autor
+
+* **The Puchades Project** - [thepuchadesproject.com](https://thepuchadesproject.com)
